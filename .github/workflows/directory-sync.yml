@@ -1,0 +1,26 @@
+name: Refresh Philippine directory
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 20 * * 0"
+permissions:
+  contents: read
+concurrency:
+  group: directory-sync
+  cancel-in-progress: false
+jobs:
+  sync:
+    if: ${{ vars.DIRECTORY_APP_URL != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run directory:sync
+        env:
+          DIRECTORY_APP_URL: ${{ vars.DIRECTORY_APP_URL }}
+          DIRECTORY_JOB_SECRET: ${{ secrets.DIRECTORY_JOB_SECRET }}

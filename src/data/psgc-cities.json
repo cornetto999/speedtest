@@ -1,0 +1,902 @@
+{
+  "source": "https://psa.gov.ph/classification/psgc",
+  "retrieved_at": "2026-12-07",
+  "license": "CC BY 4.0",
+  "scope": "Exact unique city-name matches only. Province is null for independently coded cities. Ambiguous or unlisted places stay unknown.",
+  "places": [
+    {
+      "name": "City of Caloocan",
+      "code": "1380100000",
+      "region": "National Capital Region (NCR)",
+      "province": null
+    },
+    {
+      "name": "City of Las Piñas",
+      "code": "1380200000",
+      "region": "National Capital Region (NCR)",
+      "province": null
+    },
+    {
+      "name": "City of Makati",
+      "code": "1380300000",
+      "region": "National Capital Region (NCR)",
+      "province": null
+    },
+    {
+      "name": "City of Malabon",
+      "code": "1380400000",
+      "region": "National Capital Region (NCR)",
+      "province": null
+    },
+    {
+      "name": "City of Mandaluyong",
+      "code": "1380500000",
+      "region": "National Capital Region (NCR)",
+      "province": null
+    },
+    {
+      "name": "City of Manila",
+      "code": "1380600000",
+      "region": "National Capital Region (NCR)",
+      "province": null
+    },
+    {
+      "name": "City of Marikina",
+      "code": "1380700000",
+      "region": "National Capital Region (NCR)",
+      "province": null
+    },
+    {
+      "name": "City of Muntinlupa",
+      "code": "1380800000",
+      "region": "National Capital Region (NCR)",
+      "province": null
+    },
+    {
+      "name": "City of Navotas",
+      "code": "1380900000",
+      "region": "National Capital Region (NCR)",
+      "province": null
+    },
+    {
+      "name": "City of Parañaque",
+      "code": "1381000000",
+      "region": "National Capital Region (NCR)",
+      "province": null
+    },
+    {
+      "name": "Pasay City",
+      "code": "1381100000",
+      "region": "National Capital Region (NCR)",
+      "province": null
+    },
+    {
+      "name": "City of Pasig",
+      "code": "1381200000",
+      "region": "National Capital Region (NCR)",
+      "province": null
+    },
+    {
+      "name": "Quezon City",
+      "code": "1381300000",
+      "region": "National Capital Region (NCR)",
+      "province": null
+    },
+    {
+      "name": "City of San Juan",
+      "code": "1381400000",
+      "region": "National Capital Region (NCR)",
+      "province": null
+    },
+    {
+      "name": "City of Taguig",
+      "code": "1381500000",
+      "region": "National Capital Region (NCR)",
+      "province": null
+    },
+    {
+      "name": "City of Valenzuela",
+      "code": "1381600000",
+      "region": "National Capital Region (NCR)",
+      "province": null
+    },
+    {
+      "name": "City of Tabuk",
+      "code": "1403213000",
+      "region": "Cordillera Administrative Region (CAR)",
+      "province": "Kalinga"
+    },
+    {
+      "name": "City of Baguio",
+      "code": "1430300000",
+      "region": "Cordillera Administrative Region (CAR)",
+      "province": null
+    },
+    {
+      "name": "City of Batac",
+      "code": "0102805000",
+      "region": "Region I (Ilocos Region)",
+      "province": "Ilocos Norte"
+    },
+    {
+      "name": "City of Laoag",
+      "code": "0102812000",
+      "region": "Region I (Ilocos Region)",
+      "province": "Ilocos Norte"
+    },
+    {
+      "name": "City of Candon",
+      "code": "0102906000",
+      "region": "Region I (Ilocos Region)",
+      "province": "Ilocos Sur"
+    },
+    {
+      "name": "City of Vigan",
+      "code": "0102934000",
+      "region": "Region I (Ilocos Region)",
+      "province": "Ilocos Sur"
+    },
+    {
+      "name": "City of San Fernando",
+      "code": "0103314000",
+      "region": "Region I (Ilocos Region)",
+      "province": "La Union"
+    },
+    {
+      "name": "City of Alaminos",
+      "code": "0105503000",
+      "region": "Region I (Ilocos Region)",
+      "province": "Pangasinan"
+    },
+    {
+      "name": "City of Dagupan",
+      "code": "0105518000",
+      "region": "Region I (Ilocos Region)",
+      "province": "Pangasinan"
+    },
+    {
+      "name": "City of San Carlos",
+      "code": "0105532000",
+      "region": "Region I (Ilocos Region)",
+      "province": "Pangasinan"
+    },
+    {
+      "name": "City of Urdaneta",
+      "code": "0105546000",
+      "region": "Region I (Ilocos Region)",
+      "province": "Pangasinan"
+    },
+    {
+      "name": "Tuguegarao City",
+      "code": "0201529000",
+      "region": "Region II (Cagayan Valley)",
+      "province": "Cagayan"
+    },
+    {
+      "name": "City of Cauayan",
+      "code": "0203108000",
+      "region": "Region II (Cagayan Valley)",
+      "province": "Isabela"
+    },
+    {
+      "name": "City of Ilagan",
+      "code": "0203114000",
+      "region": "Region II (Cagayan Valley)",
+      "province": "Isabela"
+    },
+    {
+      "name": "City of Santiago",
+      "code": "0203135000",
+      "region": "Region II (Cagayan Valley)",
+      "province": "Isabela"
+    },
+    {
+      "name": "City of Balanga",
+      "code": "0300803000",
+      "region": "Region III (Central Luzon)",
+      "province": "Bataan"
+    },
+    {
+      "name": "City of Baliwag",
+      "code": "0301403000",
+      "region": "Region III (Central Luzon)",
+      "province": "Bulacan"
+    },
+    {
+      "name": "City of Malolos",
+      "code": "0301410000",
+      "region": "Region III (Central Luzon)",
+      "province": "Bulacan"
+    },
+    {
+      "name": "City of Meycauayan",
+      "code": "0301412000",
+      "region": "Region III (Central Luzon)",
+      "province": "Bulacan"
+    },
+    {
+      "name": "City of San Jose Del Monte",
+      "code": "0301420000",
+      "region": "Region III (Central Luzon)",
+      "province": "Bulacan"
+    },
+    {
+      "name": "City of Cabanatuan",
+      "code": "0304903000",
+      "region": "Region III (Central Luzon)",
+      "province": "Nueva Ecija"
+    },
+    {
+      "name": "City of Gapan",
+      "code": "0304908000",
+      "region": "Region III (Central Luzon)",
+      "province": "Nueva Ecija"
+    },
+    {
+      "name": "Science City of Muñoz",
+      "code": "0304917000",
+      "region": "Region III (Central Luzon)",
+      "province": "Nueva Ecija"
+    },
+    {
+      "name": "City of Palayan",
+      "code": "0304919000",
+      "region": "Region III (Central Luzon)",
+      "province": "Nueva Ecija"
+    },
+    {
+      "name": "San Jose City",
+      "code": "0304926000",
+      "region": "Region III (Central Luzon)",
+      "province": "Nueva Ecija"
+    },
+    {
+      "name": "Mabalacat City",
+      "code": "0305409000",
+      "region": "Region III (Central Luzon)",
+      "province": "Pampanga"
+    },
+    {
+      "name": "City of San Fernando",
+      "code": "0305416000",
+      "region": "Region III (Central Luzon)",
+      "province": "Pampanga"
+    },
+    {
+      "name": "City of Tarlac",
+      "code": "0306916000",
+      "region": "Region III (Central Luzon)",
+      "province": "Tarlac"
+    },
+    {
+      "name": "City of Angeles",
+      "code": "0330100000",
+      "region": "Region III (Central Luzon)",
+      "province": null
+    },
+    {
+      "name": "City of Olongapo",
+      "code": "0331400000",
+      "region": "Region III (Central Luzon)",
+      "province": null
+    },
+    {
+      "name": "Batangas City",
+      "code": "0401005000",
+      "region": "Region IV-A (CALABARZON)",
+      "province": "Batangas"
+    },
+    {
+      "name": "City of Calaca",
+      "code": "0401007000",
+      "region": "Region IV-A (CALABARZON)",
+      "province": "Batangas"
+    },
+    {
+      "name": "City of Lipa",
+      "code": "0401014000",
+      "region": "Region IV-A (CALABARZON)",
+      "province": "Batangas"
+    },
+    {
+      "name": "City of Sto. Tomas",
+      "code": "0401028000",
+      "region": "Region IV-A (CALABARZON)",
+      "province": "Batangas"
+    },
+    {
+      "name": "City of Tanauan",
+      "code": "0401031000",
+      "region": "Region IV-A (CALABARZON)",
+      "province": "Batangas"
+    },
+    {
+      "name": "City of Bacoor",
+      "code": "0402103000",
+      "region": "Region IV-A (CALABARZON)",
+      "province": "Cavite"
+    },
+    {
+      "name": "City of Carmona",
+      "code": "0402104000",
+      "region": "Region IV-A (CALABARZON)",
+      "province": "Cavite"
+    },
+    {
+      "name": "City of Cavite",
+      "code": "0402105000",
+      "region": "Region IV-A (CALABARZON)",
+      "province": "Cavite"
+    },
+    {
+      "name": "City of Dasmariñas",
+      "code": "0402106000",
+      "region": "Region IV-A (CALABARZON)",
+      "province": "Cavite"
+    },
+    {
+      "name": "City of General Trias",
+      "code": "0402108000",
+      "region": "Region IV-A (CALABARZON)",
+      "province": "Cavite"
+    },
+    {
+      "name": "City of Imus",
+      "code": "0402109000",
+      "region": "Region IV-A (CALABARZON)",
+      "province": "Cavite"
+    },
+    {
+      "name": "City of Tagaytay",
+      "code": "0402119000",
+      "region": "Region IV-A (CALABARZON)",
+      "province": "Cavite"
+    },
+    {
+      "name": "City of Trece Martires",
+      "code": "0402122000",
+      "region": "Region IV-A (CALABARZON)",
+      "province": "Cavite"
+    },
+    {
+      "name": "City of Biñan",
+      "code": "0403403000",
+      "region": "Region IV-A (CALABARZON)",
+      "province": "Laguna"
+    },
+    {
+      "name": "City of Cabuyao",
+      "code": "0403404000",
+      "region": "Region IV-A (CALABARZON)",
+      "province": "Laguna"
+    },
+    {
+      "name": "City of Calamba",
+      "code": "0403405000",
+      "region": "Region IV-A (CALABARZON)",
+      "province": "Laguna"
+    },
+    {
+      "name": "City of San Pablo",
+      "code": "0403424000",
+      "region": "Region IV-A (CALABARZON)",
+      "province": "Laguna"
+    },
+    {
+      "name": "City of San Pedro",
+      "code": "0403425000",
+      "region": "Region IV-A (CALABARZON)",
+      "province": "Laguna"
+    },
+    {
+      "name": "City of Santa Rosa",
+      "code": "0403428000",
+      "region": "Region IV-A (CALABARZON)",
+      "province": "Laguna"
+    },
+    {
+      "name": "City of Tayabas",
+      "code": "0405647000",
+      "region": "Region IV-A (CALABARZON)",
+      "province": "Quezon"
+    },
+    {
+      "name": "City of Antipolo",
+      "code": "0405802000",
+      "region": "Region IV-A (CALABARZON)",
+      "province": "Rizal"
+    },
+    {
+      "name": "City of Lucena",
+      "code": "0431200000",
+      "region": "Region IV-A (CALABARZON)",
+      "province": null
+    },
+    {
+      "name": "City of Calapan",
+      "code": "1705205000",
+      "region": "MIMAROPA Region",
+      "province": "Oriental Mindoro"
+    },
+    {
+      "name": "City of Puerto Princesa",
+      "code": "1731500000",
+      "region": "MIMAROPA Region",
+      "province": null
+    },
+    {
+      "name": "City of Legazpi",
+      "code": "0500506000",
+      "region": "Region V (Bicol Region)",
+      "province": "Albay"
+    },
+    {
+      "name": "City of Ligao",
+      "code": "0500508000",
+      "region": "Region V (Bicol Region)",
+      "province": "Albay"
+    },
+    {
+      "name": "City of Tabaco",
+      "code": "0500517000",
+      "region": "Region V (Bicol Region)",
+      "province": "Albay"
+    },
+    {
+      "name": "City of Iriga",
+      "code": "0501716000",
+      "region": "Region V (Bicol Region)",
+      "province": "Camarines Sur"
+    },
+    {
+      "name": "City of Naga",
+      "code": "0501724000",
+      "region": "Region V (Bicol Region)",
+      "province": "Camarines Sur"
+    },
+    {
+      "name": "City of Masbate",
+      "code": "0504111000",
+      "region": "Region V (Bicol Region)",
+      "province": "Masbate"
+    },
+    {
+      "name": "City of Sorsogon",
+      "code": "0506216000",
+      "region": "Region V (Bicol Region)",
+      "province": "Sorsogon"
+    },
+    {
+      "name": "City of Roxas",
+      "code": "0601914000",
+      "region": "Region VI (Western Visayas)",
+      "province": "Capiz"
+    },
+    {
+      "name": "City of Passi",
+      "code": "0603035000",
+      "region": "Region VI (Western Visayas)",
+      "province": "Iloilo"
+    },
+    {
+      "name": "City of Iloilo",
+      "code": "0631000000",
+      "region": "Region VI (Western Visayas)",
+      "province": null
+    },
+    {
+      "name": "City of Bago",
+      "code": "1804502000",
+      "region": "Negros Island Region (NIR)",
+      "province": "Negros Occidental"
+    },
+    {
+      "name": "City of Cadiz",
+      "code": "1804504000",
+      "region": "Negros Island Region (NIR)",
+      "province": "Negros Occidental"
+    },
+    {
+      "name": "City of Escalante",
+      "code": "1804509000",
+      "region": "Negros Island Region (NIR)",
+      "province": "Negros Occidental"
+    },
+    {
+      "name": "City of Himamaylan",
+      "code": "1804510000",
+      "region": "Negros Island Region (NIR)",
+      "province": "Negros Occidental"
+    },
+    {
+      "name": "City of Kabankalan",
+      "code": "1804515000",
+      "region": "Negros Island Region (NIR)",
+      "province": "Negros Occidental"
+    },
+    {
+      "name": "City of La Carlota",
+      "code": "1804516000",
+      "region": "Negros Island Region (NIR)",
+      "province": "Negros Occidental"
+    },
+    {
+      "name": "City of Sagay",
+      "code": "1804523000",
+      "region": "Negros Island Region (NIR)",
+      "province": "Negros Occidental"
+    },
+    {
+      "name": "City of San Carlos",
+      "code": "1804524000",
+      "region": "Negros Island Region (NIR)",
+      "province": "Negros Occidental"
+    },
+    {
+      "name": "City of Silay",
+      "code": "1804526000",
+      "region": "Negros Island Region (NIR)",
+      "province": "Negros Occidental"
+    },
+    {
+      "name": "City of Sipalay",
+      "code": "1804527000",
+      "region": "Negros Island Region (NIR)",
+      "province": "Negros Occidental"
+    },
+    {
+      "name": "City of Talisay",
+      "code": "1804528000",
+      "region": "Negros Island Region (NIR)",
+      "province": "Negros Occidental"
+    },
+    {
+      "name": "City of Victorias",
+      "code": "1804531000",
+      "region": "Negros Island Region (NIR)",
+      "province": "Negros Occidental"
+    },
+    {
+      "name": "City of Bais",
+      "code": "1804604000",
+      "region": "Negros Island Region (NIR)",
+      "province": "Negros Oriental"
+    },
+    {
+      "name": "City of Bayawan",
+      "code": "1804606000",
+      "region": "Negros Island Region (NIR)",
+      "province": "Negros Oriental"
+    },
+    {
+      "name": "City of Canlaon",
+      "code": "1804608000",
+      "region": "Negros Island Region (NIR)",
+      "province": "Negros Oriental"
+    },
+    {
+      "name": "City of Dumaguete",
+      "code": "1804610000",
+      "region": "Negros Island Region (NIR)",
+      "province": "Negros Oriental"
+    },
+    {
+      "name": "City of Guihulngan",
+      "code": "1804611000",
+      "region": "Negros Island Region (NIR)",
+      "province": "Negros Oriental"
+    },
+    {
+      "name": "City of Tanjay",
+      "code": "1804621000",
+      "region": "Negros Island Region (NIR)",
+      "province": "Negros Oriental"
+    },
+    {
+      "name": "City of Bacolod",
+      "code": "1830200000",
+      "region": "Negros Island Region (NIR)",
+      "province": null
+    },
+    {
+      "name": "City of Tagbilaran",
+      "code": "0701242000",
+      "region": "Region VII (Central Visayas)",
+      "province": "Bohol"
+    },
+    {
+      "name": "City of Bogo",
+      "code": "0702211000",
+      "region": "Region VII (Central Visayas)",
+      "province": "Cebu"
+    },
+    {
+      "name": "City of Carcar",
+      "code": "0702214000",
+      "region": "Region VII (Central Visayas)",
+      "province": "Cebu"
+    },
+    {
+      "name": "Danao City",
+      "code": "0702223000",
+      "region": "Region VII (Central Visayas)",
+      "province": "Cebu"
+    },
+    {
+      "name": "City of Naga",
+      "code": "0702234000",
+      "region": "Region VII (Central Visayas)",
+      "province": "Cebu"
+    },
+    {
+      "name": "City of Talisay",
+      "code": "0702250000",
+      "region": "Region VII (Central Visayas)",
+      "province": "Cebu"
+    },
+    {
+      "name": "City of Toledo",
+      "code": "0702251000",
+      "region": "Region VII (Central Visayas)",
+      "province": "Cebu"
+    },
+    {
+      "name": "City of Cebu",
+      "code": "0730600000",
+      "region": "Region VII (Central Visayas)",
+      "province": null
+    },
+    {
+      "name": "City of Lapu-Lapu",
+      "code": "0731100000",
+      "region": "Region VII (Central Visayas)",
+      "province": null
+    },
+    {
+      "name": "City of Mandaue",
+      "code": "0731300000",
+      "region": "Region VII (Central Visayas)",
+      "province": null
+    },
+    {
+      "name": "City of Borongan",
+      "code": "0802604000",
+      "region": "Region VIII (Eastern Visayas)",
+      "province": "Eastern Samar"
+    },
+    {
+      "name": "City of Baybay",
+      "code": "0803708000",
+      "region": "Region VIII (Eastern Visayas)",
+      "province": "Leyte"
+    },
+    {
+      "name": "Ormoc City",
+      "code": "0803738000",
+      "region": "Region VIII (Eastern Visayas)",
+      "province": "Leyte"
+    },
+    {
+      "name": "City of Calbayog",
+      "code": "0806003000",
+      "region": "Region VIII (Eastern Visayas)",
+      "province": "Samar"
+    },
+    {
+      "name": "City of Catbalogan",
+      "code": "0806005000",
+      "region": "Region VIII (Eastern Visayas)",
+      "province": "Samar"
+    },
+    {
+      "name": "City of Maasin",
+      "code": "0806407000",
+      "region": "Region VIII (Eastern Visayas)",
+      "province": "Southern Leyte"
+    },
+    {
+      "name": "City of Tacloban",
+      "code": "0831600000",
+      "region": "Region VIII (Eastern Visayas)",
+      "province": null
+    },
+    {
+      "name": "City of Dapitan",
+      "code": "0907201000",
+      "region": "Region IX (Zamboanga Peninsula)",
+      "province": "Zamboanga del Norte"
+    },
+    {
+      "name": "City of Dipolog",
+      "code": "0907202000",
+      "region": "Region IX (Zamboanga Peninsula)",
+      "province": "Zamboanga del Norte"
+    },
+    {
+      "name": "City of Pagadian",
+      "code": "0907322000",
+      "region": "Region IX (Zamboanga Peninsula)",
+      "province": "Zamboanga del Sur"
+    },
+    {
+      "name": "City of Zamboanga",
+      "code": "0931700000",
+      "region": "Region IX (Zamboanga Peninsula)",
+      "province": null
+    },
+    {
+      "name": "City of Isabela",
+      "code": "0990101000",
+      "region": "Region IX (Zamboanga Peninsula)",
+      "province": null
+    },
+    {
+      "name": "City of Malaybalay",
+      "code": "1001312000",
+      "region": "Region X (Northern Mindanao)",
+      "province": "Bukidnon"
+    },
+    {
+      "name": "City of Valencia",
+      "code": "1001321000",
+      "region": "Region X (Northern Mindanao)",
+      "province": "Bukidnon"
+    },
+    {
+      "name": "City of Oroquieta",
+      "code": "1004209000",
+      "region": "Region X (Northern Mindanao)",
+      "province": "Misamis Occidental"
+    },
+    {
+      "name": "City of Ozamiz",
+      "code": "1004210000",
+      "region": "Region X (Northern Mindanao)",
+      "province": "Misamis Occidental"
+    },
+    {
+      "name": "City of Tangub",
+      "code": "1004215000",
+      "region": "Region X (Northern Mindanao)",
+      "province": "Misamis Occidental"
+    },
+    {
+      "name": "City of El Salvador",
+      "code": "1004307000",
+      "region": "Region X (Northern Mindanao)",
+      "province": "Misamis Oriental"
+    },
+    {
+      "name": "City of Gingoog",
+      "code": "1004308000",
+      "region": "Region X (Northern Mindanao)",
+      "province": "Misamis Oriental"
+    },
+    {
+      "name": "City of Cagayan De Oro",
+      "code": "1030500000",
+      "region": "Region X (Northern Mindanao)",
+      "province": null
+    },
+    {
+      "name": "City of Iligan",
+      "code": "1030900000",
+      "region": "Region X (Northern Mindanao)",
+      "province": null
+    },
+    {
+      "name": "City of Panabo",
+      "code": "1102315000",
+      "region": "Region XI (Davao Region)",
+      "province": "Davao del Norte"
+    },
+    {
+      "name": "Island Garden City of Samal",
+      "code": "1102317000",
+      "region": "Region XI (Davao Region)",
+      "province": "Davao del Norte"
+    },
+    {
+      "name": "City of Tagum",
+      "code": "1102319000",
+      "region": "Region XI (Davao Region)",
+      "province": "Davao del Norte"
+    },
+    {
+      "name": "City of Digos",
+      "code": "1102403000",
+      "region": "Region XI (Davao Region)",
+      "province": "Davao del Sur"
+    },
+    {
+      "name": "City of Mati",
+      "code": "1102509000",
+      "region": "Region XI (Davao Region)",
+      "province": "Davao Oriental"
+    },
+    {
+      "name": "City of Davao",
+      "code": "1130700000",
+      "region": "Region XI (Davao Region)",
+      "province": null
+    },
+    {
+      "name": "City of Kidapawan",
+      "code": "1204704000",
+      "region": "Region XII (SOCCSKSARGEN)",
+      "province": "Cotabato"
+    },
+    {
+      "name": "City of Koronadal",
+      "code": "1206306000",
+      "region": "Region XII (SOCCSKSARGEN)",
+      "province": "South Cotabato"
+    },
+    {
+      "name": "City of Tacurong",
+      "code": "1206511000",
+      "region": "Region XII (SOCCSKSARGEN)",
+      "province": "Sultan Kudarat"
+    },
+    {
+      "name": "City of General Santos",
+      "code": "1230800000",
+      "region": "Region XII (SOCCSKSARGEN)",
+      "province": null
+    },
+    {
+      "name": "City of Cabadbaran",
+      "code": "1600203000",
+      "region": "Region XIII (Caraga)",
+      "province": "Agusan del Norte"
+    },
+    {
+      "name": "City of Bayugan",
+      "code": "1600301000",
+      "region": "Region XIII (Caraga)",
+      "province": "Agusan del Sur"
+    },
+    {
+      "name": "City of Surigao",
+      "code": "1606724000",
+      "region": "Region XIII (Caraga)",
+      "province": "Surigao del Norte"
+    },
+    {
+      "name": "City of Bislig",
+      "code": "1606803000",
+      "region": "Region XIII (Caraga)",
+      "province": "Surigao del Sur"
+    },
+    {
+      "name": "City of Tandag",
+      "code": "1606819000",
+      "region": "Region XIII (Caraga)",
+      "province": "Surigao del Sur"
+    },
+    {
+      "name": "City of Butuan",
+      "code": "1630400000",
+      "region": "Region XIII (Caraga)",
+      "province": null
+    },
+    {
+      "name": "City of Lamitan",
+      "code": "1900702000",
+      "region": "Bangsamoro Autonomous Region In Muslim Mindanao (BARMM)",
+      "province": "Basilan"
+    },
+    {
+      "name": "City of Marawi",
+      "code": "1903617000",
+      "region": "Bangsamoro Autonomous Region In Muslim Mindanao (BARMM)",
+      "province": "Lanao del Sur"
+    },
+    {
+      "name": "City of Cotabato",
+      "code": "1908703000",
+      "region": "Bangsamoro Autonomous Region In Muslim Mindanao (BARMM)",
+      "province": "Maguindanao del Norte"
+    }
+  ]
+}
