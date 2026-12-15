@@ -1,11 +1,20 @@
 "use client";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
-import { Globe2, Monitor, Smartphone, Tablet } from "lucide-react";
+import {
+  Globe2,
+  LocateFixed,
+  MapPin,
+  Monitor,
+  Smartphone,
+  Tablet,
+} from "lucide-react";
 import { useApp } from "@/components/providers";
 import { api } from "@/lib/utils";
 import { canTest } from "@/lib/directory/catalog";
+import { groupDestinations, originCities } from "@/lib/directory/proximity";
+import { deviceLocation, useNearbyLocation } from "@/hooks/use-nearby-location";
 import type { DirectoryResponse } from "@/lib/directory/schema";
 
 export function TestContext() {
@@ -21,17 +30,26 @@ export function TestContext() {
       });
     return () => controller.abort();
   }, []);
-  const destinations = [...(directory?.servers ?? [])].sort(
-    (a, b) =>
-      a.provider.provider_name.localeCompare(b.provider.provider_name) ||
-      a.city.localeCompare(b.city),
+  const { origin, locate, locating, error, chooseCity } = useNearbyLocation();
+  const cities = useMemo(
+    () => originCities(directory?.servers ?? []),
+    [directory],
   );
+  const location =
+    typeof origin === "string" && !cities.includes(origin) ? null : origin;
+  const groups = useMemo(
+    () => groupDestinations(directory?.servers ?? [], location),
+    [directory, location],
+  );
+  const closest = groups[0]?.rows[0];
+  const localCount = groups[0]?.rows.filter((row) => row.sameCity).length ?? 0;
   const {
     network,
     server,
     servers,
     serversLoading,
     serversError,
+    retryServers,
     selectServer,
     test,
   } = useApp();
@@ -55,13 +73,54 @@ export function TestContext() {
           : `${servers.length} available ${servers.length === 1 ? "server" : "servers"}`;
   return (
     <div className="test-server-row test-context">
-      <div className="test-device">
-        <DeviceIcon size={22} className="text-cyan" aria-hidden="true" />
-        <div>
-          <span className="test-context-label">Your device</span>
-          <strong>{network?.device ?? "Detecting device…"}</strong>
-          <p>{deviceDetails || "Device details unavailable"}</p>
+      <div className="test-origin">
+        <div className="test-device">
+          <DeviceIcon size={22} className="text-cyan" aria-hidden="true" />
+          <div>
+            <span className="test-context-label">Your device</span>
+            <strong>{network?.device ?? "Detecting device…"}</strong>
+            <p>{deviceDetails || "Device details unavailable"}</p>
+          </div>
         </div>
+        <label htmlFor="isp-location" className="test-context-label">
+          <MapPin size={12} aria-hidden="true" /> Sort ISPs near
+        </label>
+        <select
+          id="isp-location"
+          disabled={test.running}
+          value={
+            typeof location === "string"
+              ? location
+              : location
+                ? deviceLocation
+                : ""
+          }
+          onChange={(e) => chooseCity(e.target.value)}
+        >
+          <option value="">All locations</option>
+          {location && typeof location !== "string" && (
+            <option value={deviceLocation}>Current location</option>
+          )}
+          {cities.map((city) => (
+            <option key={city} value={city}>
+              {city}
+            </option>
+          ))}
+        </select>
+        <button
+          type="button"
+          className="locate-button"
+          disabled={test.running || locating}
+          onClick={locate}
+        >
+          <LocateFixed size={14} aria-hidden="true" />
+          {locating ? "Locating…" : "Use my location"}
+        </button>
+        {error && (
+          <p className="test-context-note" role="status">
+            {error}
+          </p>
+        )}
       </div>
       <div className="test-server-picker">
         <label htmlFor="test-server" className="test-context-label">
@@ -74,13 +133,13 @@ export function TestContext() {
           disabled={
             test.running ||
             serversLoading ||
-            (!servers.length && !destinations.length)
+            (!servers.length && !groups.length)
           }
-          aria-describedby="test-server-hint"
+          aria-describedby="test-server-hint isp-directory-hint"
           onChange={(event) => {
             if (event.target.value.startsWith("isp:")) {
               const id = event.target.value.slice(4);
-              if (destinations.some((s) => s.id === id))
+              if (directory?.servers.some((s) => s.id === id))
                 router.push(`/compare?servers=${id}`);
               return;
             }
@@ -97,16 +156,22 @@ export function TestContext() {
               </option>
             ))}
           </optgroup>
-          {!!destinations.length && (
-            <optgroup label="Philippine ISP destinations · opens comparison">
-              {destinations.map((s) => (
+          {groups.map(({ label, rows }) => (
+            <optgroup key={label} label={label}>
+              {rows.map(({ server: s, km, sameCity }) => (
                 <option key={s.id} value={`isp:${s.id}`}>
-                  {s.provider.provider_name} · {s.city} · #{s.ookla_server_id}
+                  {s.provider.provider_name} · {s.city}
+                  {sameCity
+                    ? " · Local"
+                    : km !== null
+                      ? ` · ${km < 1 ? "<1" : "~" + Math.round(km)} km`
+                      : ""}{" "}
+                  · #{s.ookla_server_id}
                   {canTest(s) ? "" : " · Unverified"}
                 </option>
               ))}
             </optgroup>
-          )}
+          ))}
         </select>
         <div className="test-server-help">
           <span
@@ -114,16 +179,36 @@ export function TestContext() {
             role={serversError ? "status" : undefined}
           >
             {serverHint}
+            {serversError && !serversLoading && (
+              <button
+                type="button"
+                disabled={test.running}
+                onClick={retryServers}
+              >
+                Retry
+              </button>
+            )}
           </span>
           <Link href="/servers" aria-label="View test server details">
             Explore ISPs
           </Link>
         </div>
-        <p className="test-context-note">
+        {location && closest && (closest.sameCity || closest.km !== null) && (
+          <p className="closest-isp" role="status">
+            <MapPin size={14} aria-hidden="true" />
+            <span>
+              {closest.sameCity
+                ? `${localCount} matching ${localCount === 1 ? "destination" : "destinations"} in ${location}`
+                : closest.km !== null &&
+                  `Closest · ${closest.server.provider.provider_name} · ${closest.server.city} · ${closest.km < 1 ? "<1" : "~" + Math.round(closest.km)} km`}
+            </span>
+          </p>
+        )}
+        <p className="test-context-note" id="isp-directory-hint">
           {directoryError
             ? "ISP directory unavailable. Open Explore ISPs to retry."
             : directory
-              ? `${destinations.length} ISP destinations listed. Choose one to open its comparison.`
+              ? `${directory.servers.length} ISP destinations. Choose one to compare.${location && closest?.km != null ? " Distances are approximate." : ""}`
               : "Loading Philippine ISP destinations…"}
         </p>
       </div>

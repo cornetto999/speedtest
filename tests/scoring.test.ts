@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   jitter,
   scoreMetrics,
+  voiceCallScore,
   summarizeStability,
   rating,
 } from "@/lib/scoring";
@@ -18,6 +19,28 @@ const good = {
   packet_loss_percent: null,
 };
 describe("honest measurement interpretation", () => {
+  it("rates voice independently of video bandwidth and caps limited samples", () => {
+    const voiceOnly = {
+      ...good,
+      upload_mbps: 0.6,
+      download_mbps: 1,
+      loaded_latency_ms: null,
+    };
+    expect(voiceCallScore(voiceOnly, 20)).toBe(100);
+    expect(scoreMetrics(voiceOnly).video_call_score).toBeLessThan(85);
+    expect(voiceCallScore(voiceOnly, 4)).toBe(75);
+    expect(rating(voiceCallScore({ ...good, upload_mbps: 0.03 }, 20))).toBe(
+      "Poor",
+    );
+    expect(
+      rating(
+        voiceCallScore(
+          { ...good, ping_ms: 300, jitter_ms: 80, loaded_latency_ms: 800 },
+          20,
+        ),
+      ),
+    ).toBe("Poor");
+  });
   it("computes mean absolute successive jitter and requires two observations", () => {
     expect(jitter([10, 20, 15])).toBe(7.5);
     expect(jitter([10])).toBeNull();

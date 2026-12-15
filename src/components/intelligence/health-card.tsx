@@ -1,6 +1,13 @@
 import Link from "next/link";
-import { Gamepad2, Video, MonitorPlay, Globe2, Sparkles } from "lucide-react";
-import { rating } from "@/lib/scoring";
+import {
+  Gamepad2,
+  Video,
+  MonitorPlay,
+  Globe2,
+  Sparkles,
+  Phone,
+} from "lucide-react";
+import { rating, voiceCallScore } from "@/lib/scoring";
 import type { TestResult } from "@/types/speed-test";
 export function HealthCard({ result }: { result: TestResult | null }) {
   const score = result?.network_health_score;
@@ -51,6 +58,13 @@ export function HealthCard({ result }: { result: TestResult | null }) {
       <div className="readiness">
         {[
           { name: "Gaming", icon: Gamepad2, score: result?.gaming_score },
+          {
+            name: "Voice calls",
+            icon: Phone,
+            score: result
+              ? voiceCallScore(result, result.sample_count)
+              : undefined,
+          },
           { name: "Video calls", icon: Video, score: result?.video_call_score },
           {
             name: "Streaming",

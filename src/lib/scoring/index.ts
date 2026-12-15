@@ -19,9 +19,7 @@ export function descending(value: number, thresholds: number[]): number {
 export function ascending(value: number, thresholds: number[]): number {
   return [15, 40, 65, 85][thresholds.findIndex((t) => value < t)] ?? 100;
 }
-export function scoreMetrics(m: Metrics, sampleCount = 20): Scores {
-  const down = ascending(m.download_mbps, [5, 15, 25, 100]);
-  const up = ascending(m.upload_mbps, [1, 3, 10, 25]);
+function latencyScores(m: Metrics) {
   const ping = descending(m.ping_ms, [20, 50, 100, 200]);
   const variation = descending(m.jitter_ms, [5, 15, 30, 60]);
   const load =
@@ -35,13 +33,38 @@ export function scoreMetrics(m: Metrics, sampleCount = 20): Scores {
     m.packet_loss_percent === null
       ? null
       : descending(m.packet_loss_percent, [0, 0.5, 1, 3]);
-  const weighted = (items: [number | null, number][]) => {
-    const measured = items.filter((v): v is [number, number] => v[0] !== null);
-    const value =
-      measured.reduce((sum, [v, w]) => sum + v * w, 0) /
-      measured.reduce((sum, [, w]) => sum + w, 0);
-    return Math.round(Math.min(value, sampleCount < 10 ? 75 : 100));
-  };
+  return { ping, variation, load, loss };
+}
+
+function weightedScore(sampleCount: number, items: [number | null, number][]) {
+  const measured = items.filter((v): v is [number, number] => v[0] !== null);
+  const value =
+    measured.reduce((sum, [v, w]) => sum + v * w, 0) /
+    measured.reduce((sum, [, w]) => sum + w, 0);
+  return Math.round(Math.min(value, sampleCount < 10 ? 75 : 100));
+}
+
+// Derived from the original measurements so saved tests need no schema change.
+export function voiceCallScore(m: Metrics, sampleCount: number) {
+  const { ping, variation, load, loss } = latencyScores(m);
+  const bandwidth = Math.min(m.download_mbps, m.upload_mbps);
+  const capacity = ascending(bandwidth, [0.064, 0.1, 0.2, 0.5]);
+  const score = weightedScore(sampleCount, [
+    [ping, 30],
+    [variation, 30],
+    [load, 15],
+    [loss, 15],
+    [capacity, 10],
+  ]);
+  return Math.min(score, capacity);
+}
+
+export function scoreMetrics(m: Metrics, sampleCount = 20): Scores {
+  const down = ascending(m.download_mbps, [5, 15, 25, 100]);
+  const up = ascending(m.upload_mbps, [1, 3, 10, 25]);
+  const { ping, variation, load, loss } = latencyScores(m);
+  const weighted = (items: [number | null, number][]) =>
+    weightedScore(sampleCount, items);
   return {
     network_health_score: weighted([
       [down, 20],

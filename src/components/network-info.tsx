@@ -61,8 +61,8 @@ export function NetworkPanel({ expanded = false }: { expanded?: boolean }) {
         ))}
       </dl>
       <p className="network-note">
-        Browser estimates are separate from measured results. Your ISP and
-        precise location are not collected automatically.
+        Browser estimates are separate from measured results. Optional location
+        sorting keeps your coordinates on this device.
       </p>
     </section>
   );

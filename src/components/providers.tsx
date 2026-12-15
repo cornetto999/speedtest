@@ -43,6 +43,12 @@ function useAppState() {
   const [servers, setServers] = useState<TestServer[]>([CLOUDFLARE_SERVER]);
   const [serversLoading, setServersLoading] = useState(true);
   const [serversError, setServersError] = useState<string | null>(null);
+  const [serverRequest, setServerRequest] = useState(0);
+  function retryServers() {
+    setServersLoading(true);
+    setServersError(null);
+    setServerRequest((count) => count + 1);
+  }
   const manualServerSelection = useRef(false);
   const localHistory = useLocalHistory();
   const recentResults = localHistory.history.results;
@@ -63,6 +69,7 @@ function useAppState() {
     })
       .then(({ servers: available }) => {
         if (controller.signal.aborted) return;
+        setServersError(null);
         const active = available.filter((s) => s.is_active);
         setServers(active);
         setServer(
@@ -80,7 +87,7 @@ function useAppState() {
         if (!controller.signal.aborted) setServersLoading(false);
       });
     return () => controller.abort();
-  }, []);
+  }, [serverRequest]);
   useEffect(() => {
     const client = createClient();
     if (!client) return;
@@ -170,6 +177,7 @@ function useAppState() {
     servers,
     serversLoading,
     serversError,
+    retryServers,
     selectServer,
     recentResults,
     saveStatus,

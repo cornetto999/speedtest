@@ -11,6 +11,7 @@ import {
 import type { DirectorySnapshot, ExplorerServer } from "@/lib/directory/schema";
 import { parseCLIResult } from "@/lib/directory/measurements";
 import { isPublicAddress } from "../services/ookla-agent/network";
+import { groupDestinations, originCities } from "@/lib/directory/proximity";
 const snapshot = catalog as DirectorySnapshot;
 const servers: ExplorerServer[] = snapshot.servers.map((s) => ({
   ...s,
@@ -28,6 +29,48 @@ const filters = {
   priorityOnly: false,
 };
 const source = snapshot.source;
+describe("nearby ISP menu", () => {
+  it("keeps every destination and groups city spelling variants together", () => {
+    const cities = originCities(servers);
+    expect(cities).toContain("Cagayan de Oro");
+    expect(cities).not.toContain("Cagayan de Oro City");
+    const groups = groupDestinations(servers, "Cagayan de Oro");
+    const rows = groups.flatMap((g) => g.rows);
+    expect(new Set(rows.map((r) => r.server.id))).toEqual(
+      new Set(servers.map((s) => s.id)),
+    );
+    expect(rows).toHaveLength(servers.length);
+    expect(groups[0].rows.filter((r) => r.sameCity)).toHaveLength(6);
+    const talakag = groups[0].rows.find((r) => r.server.city === "Talakag");
+    expect(talakag?.km).toBeCloseTo(28, 0);
+    expect(groups.at(-1)?.rows.every((r) => r.km === null)).toBe(true);
+  });
+  it("uses actual coordinates when available and sorts by device proximity", () => {
+    const point = { latitude: 7.07306, longitude: 125.61278 };
+    const groups = groupDestinations(servers, point);
+    expect(groups[0].rows[0].server.city).toBe("Davao City");
+    const distances = groups
+      .flatMap((g) => g.rows)
+      .map((r) => r.km ?? Infinity);
+    expect(distances).toEqual([...distances].sort((a, b) => a - b));
+    const published = { ...servers[0], ...point };
+    expect(groupDestinations([published], point)[0].rows[0].km).toBe(0);
+  });
+  it("handles ambiguous locations and clearing location without guessing", () => {
+    const groups = groupDestinations(servers, "Quezon");
+    expect(
+      groups[0].rows.every((r) => r.server.city === "Quezon" && r.km === null),
+    ).toBe(true);
+    const cleared = groupDestinations(servers, null);
+    expect(cleared).toHaveLength(1);
+    expect(cleared[0].rows.every((r) => r.km === null && !r.sameCity)).toBe(
+      true,
+    );
+    expect(cleared[0].rows[0].server.provider.provider_name).toBe(
+      "1RACE ICT INC",
+    );
+  });
+});
 const sample = {
   ookla_server_id: 1,
   provider_name: "Fixture provider",

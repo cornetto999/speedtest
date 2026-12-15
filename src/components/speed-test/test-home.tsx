@@ -15,7 +15,9 @@ import { Button } from "@/components/ui/button";
 import { PageHeading, Notice } from "@/components/ui/shared";
 import { Speedometer } from "./speedometer";
 import { MetricCards } from "./metric-cards";
+import { ActivityRatings } from "./activity-ratings";
 import { TestContext } from "./test-context";
+import { TopOutages } from "./top-outages";
 import { HealthCard } from "@/components/intelligence/health-card";
 import { NetworkPanel } from "@/components/network-info";
 import { LazyChart } from "@/components/charts/lazy-chart";
@@ -86,6 +88,7 @@ export function TestHome() {
               aria-label="Completed speed test results"
             >
               <MetricCards metrics={result} variant="bandwidth" />
+              <ActivityRatings result={result} />
             </section>
           ) : (
             <Speedometer value={value} phase={test.phase} />
@@ -154,10 +157,12 @@ export function TestHome() {
       </div>
       {test.error && <Notice error>{test.error}</Notice>}
       {test.phase === "complete" && saveStatus && <Notice>{saveStatus}</Notice>}
+      {completed && <TopOutages />}
       <MetricCards
         metrics={test.metrics}
         variant={completed ? "latency" : "all"}
       />
+      {!completed && !test.running && <TopOutages />}
       <div className="lower-grid">
         <section className="panel">
           <div className="panel-head">

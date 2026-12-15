@@ -52,7 +52,7 @@ Browser speed tests and personal history do not require a service-role credentia
 
 ## Included application
 
-- `/`: live speedometer, sequential phase progress, real download/upload/ping/jitter, loaded latency, cancel/retest, live chart, health score, locally saved recent results.
+- `/` includes the live speedometer, download, upload, ping, jitter, loaded latency, cancel and retest, charts, health score, nearby ISP sorting and locally saved recent results. Completed tests show browsing, gaming, streaming and voice-call quality with scores out of 100.
 - `/dashboard`: browser-local trend dashboard with selectable bandwidth, latency/jitter, and health charts.
 - `/stability`: independent 1-, 3-, or 5-minute HTTP timing monitor, min/max/average, jitter, failed requests, interruption episodes, consistency score, and private persistence.
 - `/history`: paginated browser-local history; UTC date and rating filters; two-result comparison (including across pages); confirmed deletion; all matching local results exported to CSV. Signed-in cloud history remains available at `/history/cloud`.
@@ -97,6 +97,15 @@ The engine relies on browser Resource Timing, so moving it to a worker is inappr
 
 Higher-is-better tiers score 15/40/65/85/100 with lower-inclusive boundaries. Lower-is-better tiers score 100/85/65/40/15 with upper-inclusive boundaries. Missing metrics are omitted and weights renormalized; unknown loss is never zero loss. Fewer than 10 idle samples caps all scores at 75. Excellent ≥85, Good ≥65, Fair ≥40, otherwise Poor. Scores are product heuristics, not guarantees. The methodology page documents each readiness weight. Stability is only inferred from jitter in snapshot scores; the independent monitor is needed for longitudinal evidence.
 
+Voice-call quality is derived from the saved measurements when displayed, including for older history. It uses the documented latency and jitter tiers, available load and loss metrics, and the slower transfer direction. The methodology page lists the weights and bandwidth cap.
+
+## Top outages
+
+The home panel covers the last 24 hours. The server fetches public data without sending user measurements or location. The panel refreshes every five minutes while visible and pauses during a speed test. A failed source is marked unavailable.
+
+- Philippine provider signals come from [Georgia Tech IODA](https://api.ioda.inetintel.cc.gatech.edu/v2/). The panel matches 11 operator names in the Philippine network summary, combines overall scores per operator, and lists up to three with the highest scores. These observations may reflect a partial or past disruption. They cannot establish that an ISP is currently down for all customers.
+- Global app incidents come from the official status pages for Discord, GitHub, OpenAI, Zoom, Reddit, Dropbox and Cloudflare. Up to three services appear, ranked by open status, impact and start time. Incidents resolved within the window are labeled. [Logo sources](docs/OUTAGE_ICONS.md) are recorded separately.
+
 ## Security and community design
 
 - RLS restricts private profile, settings, speed, and stability reads to the owner. Owners can delete their results. Result rows are intentionally **immutable**: corrections mean deleting and re-running, not editing measured history.
@@ -107,7 +116,7 @@ Higher-is-better tiers score 15/40/65/85/100 with lower-inclusive boundaries. Lo
 - Community consent defaults off. Saved results snapshot consent and user-entered broad provider/region/city/connection labels. Public RPC output has no user IDs or private rows. It returns fixed **completed UTC weeks**, bounded to the last 90 days and 1,000 groups, each with at least **10 tests and 5 distinct currently consenting participants**.
 - The leaderboard ranks aggregate connection groups, not private users. All browser submissions are marked **unverified**. Validation and rate limits prevent obvious abuse; they do not certify client measurements or prevent account farming. Verified results require separate trusted measurement infrastructure.
 - Turning sharing off excludes prior contributions from future aggregates. Public responses may remain cached for up to 15 minutes. Aggregate statistics reduce exposure but do not provide a formal differential-privacy guarantee.
-- No precise location, private IP, physical Wi-Fi signal, or cellular radio strength is collected. Browser effective type/downlink/RTT are shown as estimates with unsupported states.
+- Device coordinates stay in browser memory for optional nearby sorting. Only a chosen city or device-mode preference is stored locally. Private IP, physical Wi-Fi signal and cellular radio strength are not collected. Browser effective type/downlink/RTT are shown as estimates with unsupported states.
 
 ## Add a testing region
 

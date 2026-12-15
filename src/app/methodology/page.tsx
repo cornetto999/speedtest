@@ -88,11 +88,17 @@ export default function Methodology() {
             (0–39). Unknown packet loss is never treated as zero loss.
           </p>
           <p>
-            Readiness weights: gaming uses ping 40, jitter 30, load 15, loss 15;
-            calls use upload 30, download 10, ping 25, jitter 20, load 10, loss
-            5; streaming uses download 75, jitter 15, loss 10; browsing uses
+            Gaming weights ping 40, jitter 30, load 15 and loss 15. Video calls
+            use upload 30, download 10, ping 25, jitter 20, load 10 and loss 5.
+            Streaming uses download 75, jitter 15 and loss 10. Browsing uses
             download 30, ping 50, jitter 20. These are snapshot estimates.
             Sustained stability requires a separate monitor session.
+          </p>
+          <p>
+            Voice calls use ping 30, jitter 30, load 15, loss 15 and two-way
+            bandwidth 10. We score the slower of upload and download at 0.064 /
+            0.1 / 0.2 / 0.5 Mbps and cap the rating at that bandwidth tier. This
+            is a connection estimate. No voice call is placed.
           </p>
         </section>
         <section className="panel methodology">
@@ -128,9 +134,30 @@ export default function Methodology() {
             Measurement requests go directly to the selected network, which
             necessarily receives normal network request information including
             the public source IP. Optional Cloudflare result logging is
-            disabled. SignalPulse does not request GPS, Wi-Fi RSSI, or cellular
-            signal strength. The browser’s effective network type is an
-            estimate, not a radio technology measurement.
+            disabled. SignalPulse does not request Wi-Fi RSSI or cellular signal
+            strength. The browser’s effective network type is an estimate, not a
+            radio technology measurement.
+          </p>
+          <p>
+            Choose a city or enable device location to sort ISP destinations.
+            SignalPulse keeps your city or location preference in this browser.
+            Device coordinates stay in memory and are never sent to SignalPulse.
+            Distances use published coordinates or approximate city centers from{" "}
+            <a className="text-cyan" href="https://www.geonames.org/">
+              GeoNames
+            </a>{" "}
+            (
+            <a
+              className="text-cyan"
+              href="https://creativecommons.org/licenses/by/4.0/"
+            >
+              CC BY 4.0
+            </a>
+            ) and{" "}
+            <a className="text-cyan" href="https://www.philatlas.com/">
+              PhilAtlas
+            </a>
+            . Physical proximity alone cannot predict latency.
           </p>
         </section>
       </div>

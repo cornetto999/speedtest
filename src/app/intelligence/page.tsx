@@ -1,11 +1,18 @@
 "use client";
 import Link from "next/link";
-import { Gamepad2, Video, MonitorPlay, Globe2, Sparkles } from "lucide-react";
+import {
+  Gamepad2,
+  Video,
+  MonitorPlay,
+  Globe2,
+  Sparkles,
+  Phone,
+} from "lucide-react";
 import { useApp } from "@/components/providers";
 import { PageHeading, EmptyState, Notice } from "@/components/ui/shared";
 import { Button } from "@/components/ui/button";
 import { ResultReport } from "@/components/result-report";
-import { rating } from "@/lib/scoring";
+import { rating, voiceCallScore } from "@/lib/scoring";
 export default function Intelligence() {
   const { test } = useApp();
   const r = test.result;
@@ -38,6 +45,12 @@ export default function Intelligence() {
                 icon: Gamepad2,
                 score: r.gaming_score,
                 text: `Your ${r.ping_ms.toFixed(1)} ms average ping and ${r.jitter_ms.toFixed(1)} ms jitter shape responsiveness. Loaded latency is included when available. Packet loss and long-term stability have not been measured.`,
+              },
+              {
+                name: "Voice calls",
+                icon: Phone,
+                score: voiceCallScore(r, r.sample_count),
+                text: `Your ping of ${r.ping_ms.toFixed(1)} ms and jitter of ${r.jitter_ms.toFixed(1)} ms affect how smoothly conversation flows. The slower transfer direction limits the score. This estimate uses your speed test without placing a call.`,
               },
               {
                 name: "Video calls",

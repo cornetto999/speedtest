@@ -6,7 +6,11 @@ Run `npm ci` and `npm run dev`. `/servers` explores the imported **11 November 2
 
 Discovery uses the [LinuxSpeedtest Philippine directory](https://linuxspeedtest.com/servers/philippines/) and eight linked city tables. This is a third-party reference, not an official Ookla API or live availability guarantee. Raw provider and city spelling is retained, including variants such as “Makati” and “Makati City.” No servers, hosts, logos, coordinates, or availability are invented. All imported endpoints begin unverified with testing disabled.
 
-Geographic enrichment uses the [Philippine Statistics Authority PSGC](https://psa.gov.ph/classification/psgc); attribution and CC BY 4.0 metadata are in `src/data/psgc-cities.json`. Ambiguous places remain unknown; independent cities can have no province. Priority sorting highlights the requested Mindanao locations, followed by Visayas and Luzon. Missing locations never create fictional endpoints.
+Geographic enrichment uses the [Philippine Statistics Authority PSGC](https://psa.gov.ph/classification/psgc). Attribution and CC BY 4.0 metadata are in `src/data/psgc-cities.json`. Ambiguous places remain unknown. Independent cities can have no province. Priority sorting highlights the requested Mindanao locations, followed by Visayas and Luzon.
+
+On the home page, choose a city under **Sort ISPs near** or select **Use my location** on HTTPS or localhost. The browser remembers the city or device-mode preference and only resumes device positioning automatically when permission is already granted. Choose **All locations** to clear the preference. Device coordinates never leave the browser in a SignalPulse request.
+
+The menu uses straight-line distances, groups destinations within about 50 km first and keeps the remaining destinations available. Exact label matches still work for places without coordinates. Published server coordinates take precedence over approximate city centers. The centers in `src/data/philippine-city-centers.json` are a selected, renamed subset of [GeoNames](https://www.geonames.org/) via cities.json 1.1.67 under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), with four additional [PhilAtlas](https://www.philatlas.com/) references listed in the file. The lookup never changes server records, test authorization or agent location.
 
 ## Database and administrator setup
 
