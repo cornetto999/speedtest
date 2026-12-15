@@ -28,18 +28,9 @@ Signed-in cloud saving remains governed by the existing account setting and is s
 
 1. Create a Supabase project. In **Project settings → API**, copy the project URL and **publishable** key into `.env.local`:
 
-   ```dotenv
-   NEXT_PUBLIC_SUPABASE_URL=https://YOUR_PROJECT.supabase.co
-   NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=YOUR_PUBLISHABLE_KEY
-   ```
+ 
 
-2. Apply `supabase/migrations/202612070001_signalpulse.sql` through the Supabase SQL Editor, or use the Supabase CLI:
 
-   ```bash
-   npx supabase login
-   npx supabase link --project-ref YOUR_PROJECT_REF
-   npx supabase db push
-   ```
 
    The migration creates all application tables, indexes, constraints, profile/settings bootstrap triggers, RLS, private write RPCs, and the Cloudflare edge configuration. It also initializes profiles for existing auth users. Apply it once to a fresh project; do not repeatedly paste it into an initialized database.
 
