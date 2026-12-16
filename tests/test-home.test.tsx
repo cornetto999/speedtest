@@ -2,6 +2,7 @@ import { load } from "cheerio";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import { TestHome } from "@/components/speed-test/test-home";
+import { Speedometer } from "@/components/speed-test/speedometer";
 import { scoreMetrics, voiceCallScore } from "@/lib/scoring";
 import { CLOUDFLARE_SERVER } from "@/lib/speed-test/servers";
 import type { TestResult } from "@/types/speed-test";
@@ -49,6 +50,25 @@ function renderTest(phase: "complete" | "upload" | "cancelled") {
 }
 
 describe("speed test result layout", () => {
+  it("renders identical gauge markup across small differences in trigonometric precision", () => {
+    const renderGauge = () =>
+      renderToStaticMarkup(<Speedometer phase="idle" />);
+    const server = renderGauge();
+    const { sin, cos } = Math;
+    const sine = vi
+      .spyOn(Math, "sin")
+      .mockImplementation((r) => sin(r) + Number.EPSILON);
+    const cosine = vi
+      .spyOn(Math, "cos")
+      .mockImplementation((r) => cos(r) - Number.EPSILON);
+    try {
+      expect(renderGauge()).toBe(server);
+    } finally {
+      sine.mockRestore();
+      cosine.mockRestore();
+    }
+  });
+
   it("shows the four scores with bandwidth and puts outage reports below the save notice", () => {
     const $ = renderTest("complete");
     const rows = $(".completed-results .activity-item");

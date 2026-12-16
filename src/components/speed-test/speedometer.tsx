@@ -4,7 +4,11 @@ import type { TestPhase } from "@/types/speed-test";
 import { AnimatedNumber } from "@/components/ui/animated-number";
 function point(angle: number, radius: number) {
   const r = (angle * Math.PI) / 180;
-  return { x: 210 + radius * Math.cos(r), y: 205 + radius * Math.sin(r) };
+  // Keep SVG attributes identical when server and browser trig results differ slightly.
+  return {
+    x: (210 + radius * Math.cos(r)).toFixed(3),
+    y: (205 + radius * Math.sin(r)).toFixed(3),
+  };
 }
 function arc(radius: number) {
   const a = point(145, radius),
