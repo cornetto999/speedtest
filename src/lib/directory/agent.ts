@@ -3,6 +3,8 @@ import { z } from "zod";
 import { ApiError } from "@/lib/api-server";
 import { measuredSchema, type MeasurementTarget } from "./measurements";
 import { requireDirectoryDatabase } from "./server";
+export const AGENT_TEST_TIMEOUT_MS = 185_000;
+
 export class AgentError extends ApiError {
   constructor(
     message: string,
@@ -48,7 +50,11 @@ async function agentRequest(path: string, body?: unknown) {
     cache: "no-store",
     redirect: "error",
     signal: AbortSignal.timeout(
-      path === "/test" ? 185000 : path === "/probe" ? 40000 : 5000,
+      path === "/test"
+        ? AGENT_TEST_TIMEOUT_MS
+        : path === "/probe"
+          ? 40000
+          : 5000,
     ),
   });
   const raw = await response.json();

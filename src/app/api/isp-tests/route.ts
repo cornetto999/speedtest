@@ -14,6 +14,7 @@ import {
   measureServer,
   probeCandidates,
   AgentError,
+  AGENT_TEST_TIMEOUT_MS,
 } from "@/lib/directory/agent";
 import {
   loadDirectory,
@@ -27,7 +28,7 @@ import {
 } from "@/lib/directory/catalog";
 import { latencyConsistency } from "@/lib/directory/measurements";
 export const runtime = "nodejs";
-export const maxDuration = 420;
+export const maxDuration = 300;
 const permitted = (id: string) =>
   allowlisted(id) || allowlisted(id, process.env.OOKLA_TEST_USER_IDS);
 export async function GET() {
@@ -54,6 +55,9 @@ export async function GET() {
   }
 }
 export async function POST(request: Request) {
+  // Allow time to save the result and respond before the hosting deadline.
+  const latestTestStart =
+    performance.now() + maxDuration * 1000 - AGENT_TEST_TIMEOUT_MS - 15_000;
   try {
     const { user } = await requireAccount();
     if (!permitted(user.id))
@@ -137,6 +141,13 @@ export async function POST(request: Request) {
     const attempted: string[] = [];
     // At most one fallback, and only for explicit server-connectivity failures.
     for (const server of candidates.slice(0, input.fallback ? 2 : 1)) {
+      if (performance.now() > latestTestStart)
+        throw new ApiError(
+          attempted.length
+            ? "The destination was unavailable and there was too little time for a fallback. Try another verified server."
+            : "Server selection took too long. Try again with a specific destination.",
+          504,
+        );
       attempted.push(server.id);
       try {
         const measured = await measureServer(

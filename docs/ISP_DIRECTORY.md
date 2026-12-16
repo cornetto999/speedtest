@@ -80,7 +80,7 @@ Ookla endpoints are not Cloudflare/LibreSpeed browser endpoints. This applicatio
 
 The agent executes `speedtest --format=json --progress=no --server-id=<approved ID>` without a shell, with a three-minute deadline. It validates complete output, recent timestamps, matching ID/host/port/country, finite metrics, and nonzero transferred bytes. CLI bandwidth in bytes/second becomes decimal Mbps. Raw output, IP addresses, interface details, and share-result URLs are discarded. Partial, stale, and malformed results never enable testing.
 
-Provision hosting and reverse-proxy timeouts for up to 420 seconds on comparison requests (screening, test, and one fallback), and 240 seconds for admin verification. The CLI runs on the separate controlled Node host, not a short-lived serverless function. Do not enable fallback on hosting that cannot accommodate it. Application duration settings cannot override platform limits.
+Comparison requests have a 300-second limit, including screening and one optional fallback. Each test needs up to 185 seconds, with 15 seconds reserved for saving the result and responding. If the first destination fails after that window closes, the app asks the user to retry instead of starting a second test. Admin verification has a 240-second limit. The CLI runs on the separate controlled Node host.
 
 ## Measurement meaning and selection
 
