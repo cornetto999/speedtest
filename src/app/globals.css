@@ -1767,8 +1767,19 @@ tr:last-child td {
   .completed-results .metric {
     padding: 20px 14px;
   }
+  .gauge-number {
+    top: 42%;
+  }
   .gauge-number strong {
-    font-size: 54px;
+    display: block;
+    font-size: clamp(36px, 12vw, 54px);
+  }
+  .gauge-number span {
+    margin-top: 2px;
+    font-size: 11px;
+  }
+  .gauge {
+    margin-bottom: 5px;
   }
   .test-server-row {
     padding: 14px 17px;
@@ -1862,7 +1873,34 @@ tr:last-child td {
     scroll-behavior: auto !important;
   }
 }
+@media (max-width: 440px) {
+  .test-step {
+    flex-direction: column;
+    gap: 3px;
+  }
+  .test-steps {
+    justify-content: space-evenly;
+    gap: 4px;
+  }
+  .test-panel .panel-head,
+  .speedtest-page .page-heading {
+    flex-wrap: wrap;
+  }
+  .speedtest-page .page-heading {
+    gap: 12px;
+  }
+  .speedtest-page .page-heading p {
+    max-width: none;
+  }
+  .metric-value {
+    flex-wrap: wrap;
+  }
+}
 @media (max-width: 380px) {
+  .topbar .connection-status {
+    max-width: 66px;
+    white-space: normal;
+  }
   .test-server-row.test-context {
     grid-template-columns: minmax(0, 1fr);
   }

@@ -1,6 +1,7 @@
 import { load } from "cheerio";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
+import { GuideSpeedTest } from "@/components/speed-test/guide-speed-test";
 import { TestHome } from "@/components/speed-test/test-home";
 import { Speedometer } from "@/components/speed-test/speedometer";
 import { scoreMetrics, voiceCallScore } from "@/lib/scoring";
@@ -32,7 +33,10 @@ const result: TestResult = {
   browser_name: null,
 };
 
-function renderTest(phase: "complete" | "upload" | "cancelled") {
+function renderTest(
+  phase: "complete" | "upload" | "cancelled",
+  Component = TestHome,
+) {
   useApp.mockReturnValue({
     test: {
       phase,
@@ -46,7 +50,7 @@ function renderTest(phase: "complete" | "upload" | "cancelled") {
     recentResults: [],
     saveStatus: "Result saved in this browser.",
   });
-  return load(renderToStaticMarkup(<TestHome />));
+  return load(renderToStaticMarkup(<Component />));
 }
 
 describe("speed test result layout", () => {
@@ -94,6 +98,19 @@ describe("speed test result layout", () => {
     expect(rows.find(".rating")).toHaveLength(4);
     expect($(".notice + .outage-panel h2").text()).toBe("Top outages");
   });
+  it("displays complete guide measurements and only links saved results after completion", () => {
+    const $ = renderTest("complete", GuideSpeedTest);
+    expect($(".metric-download_mbps strong").text()).toBe("150");
+    expect($(".metric-upload_mbps strong").text()).toBe("0.5");
+    expect($(".metric-ping_ms strong").text()).toBe("30");
+    expect($(".metric-jitter_ms strong").text()).toBe("5");
+    expect($(".activity-item")).toHaveLength(4);
+    expect($('.notice a[href="/history"]')).toHaveLength(1);
+    expect(
+      renderTest("cancelled", GuideSpeedTest)(".notice, .activity-item"),
+    ).toHaveLength(0);
+  });
+
   it("keeps incomplete results unrated and pauses outage requests during a test", () => {
     const $ = renderTest("upload");
     expect($(".activity-ratings, .outage-panel, .notice")).toHaveLength(0);

@@ -118,6 +118,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               {g.links.map(({ href, label, icon: Icon }) => (
                 <Link
                   key={href}
+                  prefetch={false}
                   href={href}
                   onClick={() => setOpen(false)}
                   className={`nav-item ${path === href ? "active" : ""}`}
@@ -149,9 +150,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           </Link>
           <div className="sidebar-note">
             <ShieldCheck size={19} className="text-cyan" />
-            <h3 style={{ marginTop: 7, fontSize: 12 }}>
+            <strong style={{ display: "block", marginTop: 7, fontSize: 12 }}>
               Your network. Your privacy.
-            </h3>
+            </strong>
             <p>
               Your results stay yours. Community sharing is always your choice.
             </p>
@@ -225,7 +226,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <Link href="/settings">Privacy & settings</Link>
               <span>·</span>
               <CircleHelp size={12} />
-              <Link href="/methodology">Help</Link>
+              <Link href="/#test-guides">Test guides</Link>
             </span>
           </footer>
         </main>

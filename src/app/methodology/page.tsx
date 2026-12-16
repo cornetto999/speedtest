@@ -1,10 +1,14 @@
+import { pageMetadata } from "@/lib/seo";
+import { StructuredData } from "@/components/seo/structured-data";
 import { PageHeading } from "@/components/ui/shared";
+export const metadata = pageMetadata("/methodology");
 export default function Methodology() {
   return (
     <>
+      <StructuredData path="/methodology" />
       <PageHeading
         eyebrow="TRANSPARENT BY DESIGN"
-        title="What goes into your numbers."
+        title="How we measure internet speed"
         description="Real measurements, documented assumptions, and clear limits."
       />
       <div className="stack">

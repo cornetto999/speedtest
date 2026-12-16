@@ -1,17 +1,30 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { Analytics } from "@/components/seo/analytics";
+import { analyticsId, publicPages, origin } from "@/lib/seo";
 import { Providers } from "@/components/providers";
 import { AppShell } from "@/components/layout/app-shell";
-const geist = Geist({ subsets: ["latin"], variable: "--font-geist-sans" });
-const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono" });
+const geist = Geist({
+  display: "swap",
+  subsets: ["latin"],
+  variable: "--font-geist-sans",
+});
+const mono = Geist_Mono({
+  display: "swap",
+  preload: false,
+  subsets: ["latin"],
+  variable: "--font-geist-mono",
+});
 export const metadata: Metadata = {
-  title: {
-    default: "SignalPulse — Understand your connection",
-    template: "%s | SignalPulse",
+  metadataBase: new URL(origin),
+  title: { default: "SignalPulse", template: "%s | SignalPulse" },
+  applicationName: "SignalPulse",
+  // Personal, empty and administration views stay out of search by default.
+  robots: { index: false, follow: false },
+  verification: {
+    google: process.env.GOOGLE_SITE_VERIFICATION?.trim() || undefined,
   },
-  description:
-    "Real internet speed measurements, network stability monitoring, and clear insights for a better connection.",
 };
 export default function RootLayout({
   children,
@@ -24,6 +37,15 @@ export default function RootLayout({
         <Providers>
           <AppShell>{children}</AppShell>
         </Providers>
+        {analyticsId && (
+          <Analytics
+            id={analyticsId}
+            origin={origin}
+            titles={Object.fromEntries(
+              publicPages.map(({ path, title }) => [path, title]),
+            )}
+          />
+        )}
       </body>
     </html>
   );

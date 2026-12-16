@@ -140,7 +140,7 @@ export function ServerExplorer({ initial }: { initial: DirectoryResponse }) {
     <>
       <PageHeading
         eyebrow="PHILIPPINE SERVER EXPLORER"
-        title="Every network. A new perspective."
+        title="Philippine ISP server directory"
         description="Discover national networks and the independent ISPs connecting your community."
       >
         <Button

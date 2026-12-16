@@ -19,7 +19,8 @@ function OutageList({ items, empty }: { items: OutageItem[]; empty: string }) {
                 width={24}
                 height={24}
                 alt=""
-                unoptimized
+                loading="lazy"
+                unoptimized={logo.endsWith(".ico")}
               />
             </span>
             <span className="outage-copy">

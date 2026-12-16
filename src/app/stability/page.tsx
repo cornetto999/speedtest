@@ -44,7 +44,7 @@ export default function Stability() {
     <>
       <PageHeading
         eyebrow="NETWORK STABILITY"
-        title="Consistency makes the difference."
+        title="Network stability test"
         description="Watch how your connection responds, one moment at a time."
       />
       <section className="panel">

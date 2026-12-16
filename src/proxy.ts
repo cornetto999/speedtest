@@ -1,9 +1,17 @@
+import { publicPages } from "@/lib/seo";
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { supabaseKey, supabaseUrl } from "@/lib/supabase/config";
 export async function proxy(request: NextRequest) {
   let response = NextResponse.next({ request });
   if (!supabaseUrl || !supabaseKey) return response;
+  // Public HTML contains no account data. Preserve Next.js caching for
+  // anonymous visits while still refreshing every cookie-backed session.
+  if (
+    !request.headers.has("cookie") &&
+    publicPages.some(({ path }) => path === request.nextUrl.pathname)
+  )
+    return response;
   const supabase = createServerClient(supabaseUrl, supabaseKey, {
     cookies: {
       getAll: () => request.cookies.getAll(),
@@ -22,6 +30,6 @@ export async function proxy(request: NextRequest) {
 }
 export const config = {
   matcher: [
-    "/((?!api/community|api/servers|_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|woff2)$).*)",
+    "/((?!robots\\.txt$|sitemap\\.xml$|api/community|api/servers|_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|woff2)$).*)",
   ],
 };
